@@ -164,6 +164,13 @@ configs/*                  # config lokal (nginx, systemd, timezone)
 
 ---
 
+## Untuk next agent / maintainer
+
+Baca [`AGENT_PROMPT.md`](AGENT_PROMPT.md) — itu handoff prompt lengkap berisi
+misi, hard constraints, test matrix, dan acceptance criteria.
+
+---
+
 ## Lisensi & atribusi
 
 Kode asli: Copyright (C) 2018–2026 Vilhelm Prytz dan kontributor,
