@@ -1,0 +1,6 @@
+.vagrant
+patch.conf
+*.sql
+*.sql.gz
+*.tar.gz
+pterodactyl-preinstall-backup-*/

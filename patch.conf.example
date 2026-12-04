@@ -1,0 +1,79 @@
+# shellcheck shell=bash
+#
+# Konfigurasi patch installer Pterodactyl (Gencipta safe edition).
+# Semua nilai memakai ":= default", jadi environment variable tetap menang.
+#
+# Salin file ini menjadi patch.conf lalu sesuaikan:
+#   cp patch.conf.example patch.conf
+#
+# File patch.conf TIDAK di-commit ke git (lihat .gitignore) supaya password
+# tidak ikut ter-push.
+
+# ---------------------------------------------------------------------------
+# Database
+# ---------------------------------------------------------------------------
+# existing        = pakai MySQL/MariaDB yang sudah ada (AMAN, default)
+# install-mariadb = izinkan installer memasang MariaDB (bisa mengganti MySQL!)
+: "${DB_MODE:=existing}"
+
+: "${MYSQL_HOST:=127.0.0.1}"
+: "${MYSQL_PORT:=3306}"
+
+# Root DB. Kosongkan MYSQL_ROOT_PASSWORD untuk memakai auth_socket / ~/.my.cnf.
+: "${MYSQL_ROOT_USER:=root}"
+: "${MYSQL_ROOT_PASSWORD:=}"
+# Opsional, mis. /run/mysqld/mysqld.sock
+: "${MYSQL_SOCKET:=}"
+
+# Nama DB & user panel diisi lewat prompt installer (default: panel/pterodactyl).
+# Kamu juga bisa set di sini supaya tidak ditanya:
+# : "${MYSQL_DB:=panel_gencipta}"
+# : "${MYSQL_USER:=ptero_gencipta}"
+
+# ---------------------------------------------------------------------------
+# Redis
+# ---------------------------------------------------------------------------
+# Panel memakai Redis. Kalau server ini juga menjalankan Redis untuk aplikasi
+# lain, pisahkan DB index-nya (default panel: 3 dan 4).
+: "${PANEL_REDIS_HOST:=127.0.0.1}"
+: "${PANEL_REDIS_PORT:=6379}"
+: "${PANEL_REDIS_PASSWORD:=null}"
+: "${PANEL_REDIS_DB:=3}"
+: "${PANEL_REDIS_SESSION_DB:=4}"
+
+# ---------------------------------------------------------------------------
+# Guardrail sistem
+# ---------------------------------------------------------------------------
+# false = installer TIDAK menyentuh UFW/firewalld sama sekali.
+: "${ALLOW_FIREWALL_CHANGES:=false}"
+
+# false = /etc/nginx/sites-enabled/default dipertahankan.
+: "${REMOVE_NGINX_DEFAULT:=false}"
+
+# true = apt-get memakai --no-remove, sehingga apt ABORT kalau akan menghapus
+# paket lain (mis. MySQL 8). Jangan dimatikan kecuali kamu tahu risikonya.
+: "${APT_NO_REMOVE:=true}"
+
+# true = install redis-server kalau belum ada.
+: "${INSTALL_REDIS_IF_MISSING:=true}"
+
+# true = install Composer ke /usr/local/lib/pterodactyl-installer kalau belum ada.
+: "${INSTALL_COMPOSER_IF_MISSING:=true}"
+
+# false = jangan hapus podman/runc otomatis di RHEL (Wings akan abort kalau ada).
+: "${REMOVE_PODMAN:=false}"
+
+# false = jangan pasang MariaDB otomatis di host Wings.
+: "${ALLOW_MARIADB_INSTALL:=false}"
+
+# true = installer minta konfirmasi BACKUP-DONE sebelum mulai.
+: "${REQUIRE_BACKUP_CONFIRM:=true}"
+
+# true = installer menanyakan DB host/port (untuk DB eksternal).
+: "${ASK_DB_TARGET:=false}"
+
+# true = lewati preflight (tidak disarankan).
+: "${SKIP_PREFLIGHT:=false}"
+
+# Opsional: pin versi panel, mis. v1.11.11. Kosong = ambil versi stabil terbaru.
+: "${PTERODACTYL_PANEL_VERSION:=}"

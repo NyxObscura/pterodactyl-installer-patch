@@ -1,0 +1,47 @@
+Pterodactyl Installer - Gencipta Safe Edition
+=============================================
+
+This repository is a modified copy of:
+
+  pterodactyl-installer
+  https://github.com/pterodactyl-installer/pterodactyl-installer
+  Version: v1.4.0 (commit 19e7e12)
+  Copyright (C) 2018 - 2026, Vilhelm Prytz <vilhelm@prytznet.se>
+  and contributors
+  License: GNU General Public License v3.0 (see LICENSE)
+
+Modifications:
+  Copyright (C) 2026, NyxObscura
+
+Files modified:
+  install.sh
+  lib/lib.sh
+  installers/panel.sh
+  installers/wings.sh
+  installers/uninstall.sh
+  ui/panel.sh
+  ui/wings.sh
+  ui/uninstall.sh
+  README.md (notice added)
+
+Files added:
+  patch.conf.example
+  preflight.sh
+  scripts/backup-databases.sh
+  README-PATCH.md
+  NOTICE
+
+Summary of modifications:
+  - Execute local files only; no remote script fetching at runtime.
+  - Default to an existing MySQL/MariaDB server (DB_MODE=existing).
+  - Add apt --no-remove guard to prevent package removal.
+  - Refuse to overwrite existing databases and database users.
+  - Do not modify firewalls or the nginx default site by default.
+  - Do not overwrite an existing Composer installation.
+  - Support configurable database host/port and isolated Redis databases.
+  - Harden the uninstaller database removal flow.
+  - Do not automatically remove podman/runc on RHEL.
+  - Add preflight checks and a database backup helper.
+
+This modified version is distributed under the same license, GPLv3.
+It is not associated with the official Pterodactyl Project.
