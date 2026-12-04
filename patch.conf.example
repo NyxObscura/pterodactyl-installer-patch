@@ -20,6 +20,8 @@
 : "${MYSQL_PORT:=3306}"
 
 # Root DB. Kosongkan MYSQL_ROOT_PASSWORD untuk memakai auth_socket / ~/.my.cnf.
+# Untuk password yang mengandung $ / karakter shell, pakai kutip tunggal, mis.:
+#   : "${MYSQL_ROOT_PASSWORD:='p@ss$word'}"
 : "${MYSQL_ROOT_USER:=root}"
 : "${MYSQL_ROOT_PASSWORD:=}"
 # Opsional, mis. /run/mysqld/mysqld.sock

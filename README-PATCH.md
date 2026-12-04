@@ -86,6 +86,9 @@ tetap dipakai kalau tidak diubah.
 Pastikan user root di DB server boleh connect dari host panel, dan port 3306
 dibuka **secara manual** (patch ini tidak mengubah firewall).
 
+> Untuk password yang mengandung `$` atau karakter shell lain, gunakan kutip
+> tunggal di `patch.conf`, mis. `: "${MYSQL_ROOT_PASSWORD:='p@ss$word'}"`.
+
 ---
 
 ## Konfigurasi penting (`patch.conf`)
