@@ -65,7 +65,7 @@ rm_panel_files() {
     rm -f /etc/nginx/conf.d/pterodactyl.conf
     ;;
   esac
-  systemctl restart nginx
+  systemctl reload nginx 2>/dev/null || systemctl restart nginx
   success "Removed panel files."
 }
 

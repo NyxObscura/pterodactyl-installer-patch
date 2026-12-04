@@ -546,7 +546,8 @@ configure_nginx() {
 
   if [ "$ASSUME_SSL" == false ] && [ "$CONFIGURE_LETSENCRYPT" == false ]; then
     nginx -t
-    systemctl restart nginx
+    # reload lebih aman untuk server shared; fallback ke restart bila perlu.
+    systemctl reload nginx 2>/dev/null || systemctl restart nginx
   fi
 
   success "Nginx configured!"
